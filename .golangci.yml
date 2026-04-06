@@ -1,0 +1,57 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - gofmt
+    - goimports
+    - misspell
+    - revive
+    - gosec
+    - bodyclose
+    - goconst
+    - dupl
+    - unparam
+    - nakedret
+    - prealloc
+
+linters-settings:
+  revive:
+    rules:
+      - name: exported
+        arguments:
+          - "checkPrivateReceivers"
+      - name: blank-imports
+      - name: context-as-argument
+      - name: error-return
+      - name: error-strings
+      - name: increment-decrement
+      - name: var-naming
+
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+
+  misspell:
+    locale: US
+
+  goimports:
+    local-prefixes: github.com/usdt-rates
+
+issues:
+  exclude-rules:
+    # Ignore long lines in generated proto files.
+    - path: ".*\\.pb\\.go"
+      linters:
+        - all
+    # Allow test helpers to not check errors.
+    - path: "_test\\.go"
+      linters:
+        - errcheck

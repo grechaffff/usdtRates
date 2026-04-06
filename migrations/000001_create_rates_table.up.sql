@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS rates (
+    id         BIGSERIAL PRIMARY KEY,
+    ask        DOUBLE PRECISION NOT NULL,
+    bid        DOUBLE PRECISION NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_rates_created_at ON rates (created_at DESC);

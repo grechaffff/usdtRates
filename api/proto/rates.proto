@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package rates;
+
+option go_package = "github.com/usdt-rates/api/proto;rates";
+
+import "google/protobuf/timestamp.proto";
+
+// RatesService provides methods to get USDT exchange rates from Grinex.
+service RatesService {
+  // GetRates returns current USDT ask/bid prices from the Grinex exchange.
+  rpc GetRates(GetRatesRequest) returns (GetRatesResponse);
+
+  // HealthCheck verifies the service is operational.
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message GetRatesRequest {}
+
+message GetRatesResponse {
+  // Best ask price (lowest sell price).
+  double ask = 1;
+  // Best bid price (highest buy price).
+  double bid = 2;
+  // Timestamp when the rate was fetched.
+  google.protobuf.Timestamp timestamp = 3;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  // Service health status.
+  string status = 1;
+}
